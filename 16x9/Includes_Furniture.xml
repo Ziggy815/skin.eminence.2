@@ -805,29 +805,37 @@
                 <aligny>top</aligny>
                 <textcolor>$VAR[Furniture_TopBar_MainLabel_Color]</textcolor>
             </control>
-            <control type="grouplist">
+            <control type="label">
                 <posx>245</posx>
                 <posy>115</posy>
                 <width>1050</width>
+                <height>42</height>
+                <font>Font-Sublabel</font>
+                <aligny>top</aligny>
+                <textcolor>$VAR[Furniture_TopBar_SubLabel_Color]</textcolor>
+                <label>[COLOR=$VAR[HighlightColor2]]$VAR[Label_HeaderDirector][/COLOR]</label>
+                <visible>[!String.IsEmpty(Player.Duration) | !String.IsEmpty(PVR.EpgEventDuration) | !String.IsEmpty(VideoPlayer.EndTime)] + Player.HasVideo + !VideoPlayer.Content(livetv)</visible>
+            </control>
+            <control type="label">
+                <posx>245</posx>
+                <posy>115</posy>
+                <width>1050</width>
+                <height>42</height>
+                <font>Font-Sublabel</font>
+                <aligny>top</aligny>
+                <textcolor>$VAR[Furniture_TopBar_SubLabel_Color]</textcolor>
+                <label>[COLOR=$VAR[HighlightColor2]]$INFO[VideoPlayer.ChannelNumberLabel,,.  ]$INFO[VideoPlayer.ChannelName][/COLOR]</label>
+                <visible>Player.HasVideo + VideoPlayer.Content(livetv)</visible>
+            </control>
+            <control type="grouplist">
+                <posx>245</posx>
+                <posy>157</posy>
+                <width>1050</width>
+                <height>45</height>
                 <orientation>horizontal</orientation>
                 <itemgap>0</itemgap>
                 <visible>[!String.IsEmpty(Player.Duration) | !String.IsEmpty(PVR.EpgEventDuration) | !String.IsEmpty(VideoPlayer.EndTime)] + Player.HasVideo</visible>
-                <control type="label">
-                    <width max="400">auto</width>
-                    <font>Font-Sublabel</font>
-                    <aligny>top</aligny>
-                    <textcolor>$VAR[Furniture_TopBar_SubLabel_Color]</textcolor>
-                    <label>[COLOR=$VAR[HighlightColor2]]$VAR[Label_HeaderDirector,,  ][/COLOR]</label>
-                    <visible>!VideoPlayer.Content(livetv)</visible>
-                </control>
-                <control type="label">
-                    <width max="730">auto</width>
-                    <font>Font-Sublabel</font>
-                    <aligny>top</aligny>
-                    <textcolor>$VAR[Furniture_TopBar_SubLabel_Color]</textcolor>
-                    <label>[COLOR=$VAR[HighlightColor2]]$INFO[VideoPlayer.ChannelNumberLabel,,.  ]$INFO[VideoPlayer.ChannelName,,  ][/COLOR]</label>
-                    <visible>VideoPlayer.Content(livetv)</visible>
-                </control>
+                <animation effect="slide" start="0,0" end="0,-42" time="0" condition="!VideoPlayer.Content(livetv) + String.IsEmpty(VideoPlayer.TvShowTitle) + String.IsEmpty(VideoPlayer.Director)">Conditional</animation>
                 <control type="label">
                     <width>auto</width>
                     <font>Font-Sublabel</font>
@@ -837,18 +845,18 @@
                     <label>$VAR[Label_FinishTime]</label>
                 </control>
                 <control type="label">
-                    <width>330</width>
+                    <width>auto</width>
                     <font>Font-Sublabel</font>
-                    <align>right</align>
+                    <align>left</align>
                     <aligny>top</aligny>
                     <visible>!VideoPlayer.Content(livetv)</visible>
                     <textcolor>$VAR[Furniture_TopBar_SubLabel_Color]</textcolor>
                     <label>$INFO[Player.Time(hh:mm:ss),  •  ,]$INFO[Player.Duration(hh:mm:ss), / ,]</label>
                 </control>
                 <control type="label">
-                    <width>330</width>
+                    <width>auto</width>
                     <font>Font-Sublabel</font>
-                    <align>right</align>
+                    <align>left</align>
                     <aligny>top</aligny>
                     <visible>VideoPlayer.Content(livetv) + !String.IsEmpty(PVR.EpgEventDuration)</visible>
                     <textcolor>$VAR[Furniture_TopBar_SubLabel_Color]</textcolor>
