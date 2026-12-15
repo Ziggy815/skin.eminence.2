@@ -1,3 +1,5 @@
+> **Archived / Moved:** Development has moved to the independent fork **[Ziggy815/skin.eminence.tng](https://github.com/Ziggy815/skin.eminence.tng)** (*Eminence TNG* – includes an automatic first-run migration from `skin.eminence.2`). This repository is archived for reference only.
+
 # Eminence 2 (Kodi 22 „Piers“ Edition)
 
 A clean, minimalist, and modern skin for Kodi.
