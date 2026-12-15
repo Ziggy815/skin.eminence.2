@@ -3,7 +3,7 @@
     <!-- seekbar -->
     <defaultcontrol always="true">901</defaultcontrol>
     <visible>!Player.HasGame + [VideoPlayer.IsFullscreen | Window.IsVisible(visualisation)]</visible>
-    <visible>Player.Caching | Player.Seeking | Player.HasPerformedSeek(3) | Player.Paused | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsVisible(DialogFullScreenInfo.xml) | Window.IsVisible(musicosd) | Window.IsVisible(videoosd) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogBusy.xml) | Window.IsActive(DialogVolumeBar.xml) | Player.Muted | !String.IsEmpty(Player.SeekNumeric)</visible>
+    <visible>Player.Caching | Player.Seeking | Player.HasPerformedSeek(3) | Player.Paused | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsVisible(DialogFullScreenInfo.xml) | Window.IsVisible(musicosd) | Window.IsVisible(videoosd) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogBusy.xml) | Window.IsActive(DialogVolumeBar.xml) | Player.Muted | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput)</visible>
     <zorder>0</zorder>
     <onload condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused + !Skin.HasSetting(DontPauseOSD)">Play</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo))">ClearProperty(OSDExtendedInfo,Home)</onload>
@@ -12,6 +12,63 @@
 
         <include condition="Player.HasVideo">Window_Seekbar_Video</include>
         <include condition="Player.HasAudio">Window_Seekbar_Music</include>
+
+        <!-- PVR Channel Number Input Overlay (centered) -->
+        <control type="group">
+            <visible>!String.IsEmpty(PVR.ChannelNumberInput)</visible>
+            <animation effect="fade" start="0" end="100" time="120">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+            <centerleft>50%</centerleft>
+            <top>462</top>
+            <width>300</width>
+            <height>156</height>
+
+            <!-- Background Card with Shadow -->
+            <control type="image">
+                <left>-24</left>
+                <top>-24</top>
+                <width>348</width>
+                <height>204</height>
+                <bordersize>24</bordersize>
+                <bordertexture border="24">common/24-shadow.png</bordertexture>
+                <texture border="5" colordiffuse="e6181818">common/white.png</texture>
+            </control>
+
+            <!-- Top Highlight Accent Bar -->
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>300</width>
+                <height>5</height>
+                <texture colordiffuse="$VAR[HighlightColor]">common/white.png</texture>
+            </control>
+
+            <!-- Label: Sender -->
+            <control type="label">
+                <left>12</left>
+                <top>16</top>
+                <width>276</width>
+                <height>38</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Font-ListInfo-Bold</font>
+                <textcolor>$VAR[HighlightColor2]</textcolor>
+                <label>$LOCALIZE[19029]</label>
+            </control>
+
+            <!-- Big Channel Number Digits -->
+            <control type="label">
+                <left>12</left>
+                <top>56</top>
+                <width>276</width>
+                <height>88</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Font-Header</font>
+                <textcolor>Selected</textcolor>
+                <label>$INFO[PVR.ChannelNumberInput]</label>
+            </control>
+        </control>
     </controls>
 
 </window>

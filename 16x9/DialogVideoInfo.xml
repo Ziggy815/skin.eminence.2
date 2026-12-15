@@ -391,6 +391,7 @@
                             <label>208</label>
                             <altlabel>1024</altlabel>
                             <usealttexture>Container.Content(TVShows)</usealttexture>
+                            <visible>!String.IsEqual(Window(home).Property(eminence2.tvdata.active),true)</visible>
                             <include>Defs_OptionButton3</include>
                             <onfocus>ClearProperty(list)</onfocus>
                         </control>
@@ -429,6 +430,7 @@
                         <!-- Get Thumb Button -->
                         <control type="button" id="10">
                             <label>13511</label>
+                            <visible>!String.IsEqual(Window(home).Property(eminence2.tvdata.active),true)</visible>
                             <include>Defs_OptionButton3</include>
                             <onfocus>ClearProperty(list)</onfocus>
                         </control>
@@ -437,6 +439,7 @@
                         <!-- Refresh Button -->
                         <control type="button" id="6">
                             <label>184</label>
+                            <visible>!String.IsEqual(Window(home).Property(eminence2.tvdata.active),true)</visible>
                             <include>Defs_OptionButton3</include>
                             <onfocus>ClearProperty(list)</onfocus>
                         </control>
@@ -444,6 +447,7 @@
                         <!-- Video Versions Button -->
                         <control type="button" id="14">
                             <label>40014</label>
+                            <visible>!String.IsEqual(Window(home).Property(eminence2.tvdata.active),true)</visible>
                             <include>Defs_OptionButton3</include>
                             <onfocus>ClearProperty(list)</onfocus>
                         </control>
@@ -451,6 +455,7 @@
                         <!-- Video Extras Button -->
                         <control type="button" id="15">
                             <label>40025</label>
+                            <visible>!String.IsEqual(Window(home).Property(eminence2.tvdata.active),true)</visible>
                             <include>Defs_OptionButton3</include>
                             <onfocus>ClearProperty(list)</onfocus>
                         </control>
@@ -460,7 +465,7 @@
                             <label>38018</label>
                             <include>Defs_OptionButton3</include>
                             <onfocus>ClearProperty(list)</onfocus>
-                            <visible>Control.IsEnabled(7)</visible>
+                            <visible>Control.IsEnabled(7) + !String.IsEqual(Window(home).Property(eminence2.tvdata.active),true)</visible>
                         </control>
 
                     </control>

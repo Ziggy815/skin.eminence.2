@@ -4,6 +4,7 @@
     <controls>
         <include>GlobalOverlay</include>
         <control type="group">
+            <visible>!Window.IsActive(MovieInformation)</visible>
             <top>dialogtop</top>
             <bottom>133</bottom>
             <centerleft>50%</centerleft>
@@ -92,7 +93,7 @@
                 <bottom>bigpad</bottom>
                 <height>69</height>
                 <align>center</align>
-                <itemgap>20</itemgap>
+                <itemgap>14</itemgap>
                 <onup>11</onup>
                 <ondown>noop</ondown>
                 <orientation>horizontal</orientation>
@@ -142,6 +143,14 @@
                     <align>center</align>
                     <width>220</width>
                     <include>Defs_OptionButton2</include>
+                </control>
+                <control type="button" id="9001">
+                    <label>TMDb Info</label>
+                    <align>center</align>
+                    <width>220</width>
+                    <include>Defs_OptionButton2</include>
+                    <onclick>RunScript(script.eminence2.tvdata,query=$ESCINFO[ListItem.Title],year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],epnum=$INFO[ListItem.Episode],episode=$ESCINFO[ListItem.EpisodeName])</onclick>
+                    <visible>System.HasAddon(script.eminence2.tvdata) + !String.IsEmpty(ListItem.Title)</visible>
                 </control>
             </control>
         </control>

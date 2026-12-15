@@ -1,116 +1,289 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Foundation -->
 <window>
     <defaultcontrol always="true">11</defaultcontrol>
 
     <controls>
-
         <control type="group">
-            <visible>!Window.IsActive(DialogPVRGuideInfo.xml)</visible>
-            <animation effect="slide" start="-668" end="0" time="150" tween="quadratic">Visible</animation>
-            <animation effect="slide" start="-668" end="0" time="150" tween="quadratic">WindowOpen</animation>
-            <animation effect="slide" end="-668" start="0" time="150" tween="quadratic">Hidden</animation>
-            <animation effect="slide" end="-668" start="0" time="150" tween="quadratic">WindowClose</animation>
+            <visible>!Window.IsActive(DialogPVRGuideInfo.xml) + !Window.IsActive(MovieInformation)</visible>
+            <animation effect="slide" start="-1230" end="0" time="150" tween="quadratic">Visible</animation>
+            <animation effect="slide" start="-1230" end="0" time="150" tween="quadratic">WindowOpen</animation>
+            <animation effect="slide" end="-1230" start="0" time="150" tween="quadratic">Hidden</animation>
+            <animation effect="slide" end="-1230" start="0" time="150" tween="quadratic">WindowClose</animation>
+
+            <!-- Panel Background -->
             <control type="image">
                 <left>-24</left>
                 <top>-24</top>
                 <bottom>-24</bottom>
-                <width>720</width>
+                <width>1278</width>
                 <bordersize>24</bordersize>
                 <bordertexture border="24">common/24-shadow.png</bordertexture>
                 <texture border="5" colordiffuse="DialogBG">common/white.png</texture>
             </control>
-            <control type="image">
-                <left>530</left>
-                <top>-4</top>
-                <width>128</width>
-                <height>128</height>
-                <texture colordiffuse="ListLabel">special://skin/extras/icons/livetv.png</texture>
-            </control>
+
+            <!-- Header: Channel Name & Active Date -->
             <control type="label">
                 <left>30</left>
-                <top>pad</top>
-                <width>500</width>
-                <height>70</height>
+                <top>14</top>
+                <width>1020</width>
+                <height>50</height>
                 <align>left</align>
                 <font>Font-WidgetInfoTitle</font>
                 <label>$INFO[VideoPlayer.ChannelName]</label>
             </control>
             <control type="label">
                 <left>30</left>
-                <top>50</top>
-                <height>70</height>
-                <width>500</width>
+                <top>64</top>
+                <width>1020</width>
+                <height>38</height>
                 <align>left</align>
                 <font>Font-ListInfo-Bold</font>
+                <textcolor>$VAR[HighlightColor2]</textcolor>
                 <label>$INFO[Container(11).ListItem.StartDate]</label>
             </control>
 
+            <!-- Header: Channel Logo (with fallback to livetv icon) -->
+            <control type="image">
+                <left>1084</left>
+                <top>18</top>
+                <width>116</width>
+                <height>76</height>
+                <aspectratio align="right" aligny="center">keep</aspectratio>
+                <texture background="true">$INFO[VideoPlayer.Cover]</texture>
+                <visible>!String.IsEmpty(VideoPlayer.Cover)</visible>
+            </control>
+            <control type="image">
+                <left>1112</left>
+                <top>14</top>
+                <width>88</width>
+                <height>88</height>
+                <aspectratio>keep</aspectratio>
+                <texture colordiffuse="ListLabel">special://skin/extras/icons/livetv.png</texture>
+                <visible>String.IsEmpty(VideoPlayer.Cover)</visible>
+            </control>
+
+            <!-- Header Divider -->
+            <control type="image">
+                <left>24</left>
+                <top>112</top>
+                <width>1182</width>
+                <height>2</height>
+                <texture colordiffuse="33ffffff">common/white.png</texture>
+            </control>
+
+            <!-- Channel Schedule List -->
             <control type="list" id="11">
                 <left>0</left>
-                <top>120</top>
-                <height>980</height>
-                <width>670</width>
+                <top>116</top>
+                <height>964</height>
+                <width>1230</width>
                 <onleft>PreviousChannelGroup</onleft>
                 <onright>NextChannelGroup</onright>
                 <orientation>vertical</orientation>
-                <itemlayout height="120" width="670">
+                <scrolltime tween="quadratic">200</scrolltime>
+
+                <itemlayout height="96" width="1230">
+                    <!-- Currently playing highlight -->
                     <control type="image">
                         <width>100%</width>
-                        <height>100%</height>
-                        <texture colordiffuse="0fffffff">common/selected.png</texture>
+                        <height>95</height>
+                        <texture colordiffuse="14ffffff">common/selected.png</texture>
                         <aspectratio>scale</aspectratio>
                         <visible>String.IsEqual(ListItem.Title,VideoPlayer.Title) + String.IsEqual(ListItem.ChannelNumberLabel,VideoPlayer.ChannelNumberLabel) + String.IsEqual(ListItem.EndTime,VideoPlayer.EndTime)</visible>
                     </control>
+                    <!-- Left accent bar for currently playing -->
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>6</width>
+                        <height>95</height>
+                        <texture colordiffuse="$VAR[HighlightColor]">common/white.png</texture>
+                        <visible>String.IsEqual(ListItem.Title,VideoPlayer.Title) + String.IsEqual(ListItem.ChannelNumberLabel,VideoPlayer.ChannelNumberLabel) + String.IsEqual(ListItem.EndTime,VideoPlayer.EndTime)</visible>
+                    </control>
+                    <!-- Subtle day-change top accent at midnight -->
+                    <control type="image">
+                        <left>24</left>
+                        <top>0</top>
+                        <width>1182</width>
+                        <height>2</height>
+                        <texture colordiffuse="$VAR[HighlightColor2]">common/white.png</texture>
+                        <visible>String.StartsWith(ListItem.StartTime,00:)</visible>
+                    </control>
+
+                    <!-- Row 1: Full Program Title -->
                     <control type="label">
                         <left>30</left>
-                        <height>70</height>
-                        <width>400</width>
+                        <top>6</top>
+                        <width>1070</width>
+                        <height>46</height>
                         <align>left</align>
+                        <font>Font-InfoBox-Title</font>
                         <textcolor>ListLabel</textcolor>
                         <label>$INFO[ListItem.Title]</label>
                     </control>
+                    <!-- LIVE / REC / TIMER badge top right -->
+                    <control type="label">
+                        <left>1110</left>
+                        <top>8</top>
+                        <width>90</width>
+                        <height>40</height>
+                        <align>right</align>
+                        <font>Font-ListInfo-Bold</font>
+                        <textcolor>$VAR[HighlightColor]</textcolor>
+                        <label>LIVE</label>
+                        <visible>String.IsEqual(ListItem.Title,VideoPlayer.Title) + String.IsEqual(ListItem.ChannelNumberLabel,VideoPlayer.ChannelNumberLabel) + String.IsEqual(ListItem.EndTime,VideoPlayer.EndTime) + !ListItem.IsRecording</visible>
+                    </control>
+                    <control type="label">
+                        <left>1110</left>
+                        <top>8</top>
+                        <width>90</width>
+                        <height>40</height>
+                        <align>right</align>
+                        <font>Font-ListInfo-Bold</font>
+                        <textcolor>ffff4444</textcolor>
+                        <label>REC</label>
+                        <visible>ListItem.IsRecording</visible>
+                    </control>
+                    <control type="label">
+                        <left>1090</left>
+                        <top>8</top>
+                        <width>110</width>
+                        <height>40</height>
+                        <align>right</align>
+                        <font>Font-ListInfo-Bold</font>
+                        <textcolor>$VAR[HighlightColor2]</textcolor>
+                        <label>TIMER</label>
+                        <visible>ListItem.HasTimer + !ListItem.IsRecording</visible>
+                    </control>
+
+                    <!-- Row 2 Left: Start - End Time + Season/Episode + EpisodeName -->
                     <control type="label">
                         <left>30</left>
-                        <top>40</top>
-                        <width>400</width>
-                        <height>70</height>
+                        <top>52</top>
+                        <width>880</width>
+                        <height>38</height>
                         <align>left</align>
                         <font>Font-ListInfo</font>
                         <textcolor>ListLabel</textcolor>
-                        <label>$INFO[ListItem.StartTime]</label>
+                        <label>$INFO[ListItem.StartTime]$INFO[ListItem.EndTime, – ,]$INFO[ListItem.Season,  ·  S,]$INFO[ListItem.Episode,E,]$INFO[ListItem.EpisodeName,  ·  ,]</label>
+                    </control>
+
+                    <!-- Row 2 Right: Date (subtle if same day as focused item, gold highlight if different day) -->
+                    <control type="label">
+                        <left>920</left>
+                        <top>52</top>
+                        <width>280</width>
+                        <height>38</height>
+                        <align>right</align>
+                        <font>Font-ListInfo-Bold</font>
+                        <textcolor>88ffffff</textcolor>
+                        <label>$INFO[ListItem.StartDate]</label>
+                        <visible>String.IsEqual(ListItem.StartDate,Container(11).ListItem.StartDate)</visible>
+                    </control>
+                    <control type="label">
+                        <left>920</left>
+                        <top>52</top>
+                        <width>280</width>
+                        <height>38</height>
+                        <align>right</align>
+                        <font>Font-ListInfo-Bold</font>
+                        <textcolor>$VAR[HighlightColor2]</textcolor>
+                        <label>$INFO[ListItem.StartDate]</label>
+                        <visible>!String.IsEqual(ListItem.StartDate,Container(11).ListItem.StartDate)</visible>
+                    </control>
+
+                    <!-- Item Divider -->
+                    <control type="image">
+                        <left>24</left>
+                        <top>95</top>
+                        <width>1182</width>
+                        <height>1</height>
+                        <texture colordiffuse="1affffff">common/white.png</texture>
                     </control>
                 </itemlayout>
-                <focusedlayout height="120" width="670">
+
+                <focusedlayout height="96" width="1230">
+                    <!-- Focused background -->
                     <control type="image">
                         <width>100%</width>
-                        <height>109</height>
+                        <height>94</height>
                         <texture colordiffuse="$VAR[HighlightColor]">common/white.png</texture>
                     </control>
                     <control type="image">
                         <width>100%</width>
-                        <height>100%</height>
+                        <height>94</height>
                         <texture colordiffuse="1fffffff">common/selected.png</texture>
                         <aspectratio>scale</aspectratio>
                         <visible>String.IsEqual(ListItem.Title,VideoPlayer.Title) + String.IsEqual(ListItem.ChannelNumberLabel,VideoPlayer.ChannelNumberLabel) + String.IsEqual(ListItem.EndTime,VideoPlayer.EndTime)</visible>
                     </control>
+
+                    <!-- Row 1: Full Program Title -->
                     <control type="label">
                         <left>30</left>
-                        <height>70</height>
-                        <width>400</width>
+                        <top>6</top>
+                        <width>1070</width>
+                        <height>46</height>
                         <align>left</align>
+                        <font>Font-InfoBox-Title</font>
                         <textcolor>Selected</textcolor>
                         <label>$INFO[ListItem.Title]</label>
                     </control>
                     <control type="label">
+                        <left>1110</left>
+                        <top>8</top>
+                        <width>90</width>
+                        <height>40</height>
+                        <align>right</align>
+                        <font>Font-ListInfo-Bold</font>
+                        <textcolor>Selected</textcolor>
+                        <label>LIVE</label>
+                        <visible>String.IsEqual(ListItem.Title,VideoPlayer.Title) + String.IsEqual(ListItem.ChannelNumberLabel,VideoPlayer.ChannelNumberLabel) + String.IsEqual(ListItem.EndTime,VideoPlayer.EndTime) + !ListItem.IsRecording</visible>
+                    </control>
+                    <control type="label">
+                        <left>1110</left>
+                        <top>8</top>
+                        <width>90</width>
+                        <height>40</height>
+                        <align>right</align>
+                        <font>Font-ListInfo-Bold</font>
+                        <textcolor>ffffdddd</textcolor>
+                        <label>REC</label>
+                        <visible>ListItem.IsRecording</visible>
+                    </control>
+                    <control type="label">
+                        <left>1090</left>
+                        <top>8</top>
+                        <width>110</width>
+                        <height>40</height>
+                        <align>right</align>
+                        <font>Font-ListInfo-Bold</font>
+                        <textcolor>Selected</textcolor>
+                        <label>TIMER</label>
+                        <visible>ListItem.HasTimer + !ListItem.IsRecording</visible>
+                    </control>
+
+                    <!-- Row 2 Left: Start - End Time + Season/Episode + EpisodeName -->
+                    <control type="label">
                         <left>30</left>
-                        <top>40</top>
-                        <width>400</width>
-                        <height>70</height>
+                        <top>52</top>
+                        <width>880</width>
+                        <height>38</height>
                         <align>left</align>
                         <font>Font-ListInfo</font>
                         <textcolor>Selected</textcolor>
-                        <label>$INFO[ListItem.StartTime]</label>
+                        <label>$INFO[ListItem.StartTime]$INFO[ListItem.EndTime, – ,]$INFO[ListItem.Season,  ·  S,]$INFO[ListItem.Episode,E,]$INFO[ListItem.EpisodeName,  ·  ,]</label>
+                    </control>
+
+                    <!-- Row 2 Right: Date -->
+                    <control type="label">
+                        <left>920</left>
+                        <top>52</top>
+                        <width>280</width>
+                        <height>38</height>
+                        <align>right</align>
+                        <font>Font-ListInfo-Bold</font>
+                        <textcolor>Selected</textcolor>
+                        <label>$INFO[ListItem.StartDate]</label>
                     </control>
                 </focusedlayout>
 
